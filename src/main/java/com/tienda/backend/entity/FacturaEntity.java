@@ -7,6 +7,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.math.BigDecimal;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -23,8 +24,8 @@ public class FacturaEntity {
     @Column(name = "id_Factura")
     private int id_Factura;
 
-    @Column(name = "totalFactura")
-    private Float totalFactura = 0f;
+    @Column(name = "totalFactura", precision = 15, scale = 2)
+    private BigDecimal totalFactura = BigDecimal.ZERO;
 
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "id_Usuario") //FK
@@ -33,5 +34,4 @@ public class FacturaEntity {
     @OneToMany(mappedBy = "facturaEnt", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     @JsonIgnore
     private Set<DetalleFacturaEntity> listaDetallesFacturas = new HashSet<>();
-
 }

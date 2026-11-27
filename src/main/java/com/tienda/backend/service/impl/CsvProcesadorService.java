@@ -14,6 +14,7 @@ import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.Reader;
+import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
@@ -69,7 +70,7 @@ public class CsvProcesadorService {
                     .map(fila -> {                                                                               // fila = una línea del archivo, por ejemplo ["Laptop", "1200", "Electrónica"]
                         ProductosEntity producto = new ProductosEntity();
                         producto.setNombreProducto(fila[0]);
-                        producto.setPrecio(Double.parseDouble(fila[1]));
+                        producto.setPrecio(new BigDecimal(fila[1].trim()));
                         producto.setCategoria(fila[2]);
                         return producto;
                     })

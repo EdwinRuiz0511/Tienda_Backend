@@ -7,6 +7,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.math.BigDecimal;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -26,8 +27,8 @@ public class ProductosEntity {
     @Column(name = "nombreProducto", unique = true, nullable = false)
     private String nombreProducto;
 
-    @Column(name = "precio", nullable = false)
-    private double precio;
+    @Column(name = "precio", nullable = false, precision = 15, scale = 2)
+    private BigDecimal precio;
 
     @Column(name = "categoria", nullable = false)
     private String categoria;

@@ -6,6 +6,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.math.BigDecimal;
+
 @Entity
 @Getter
 @Setter
@@ -22,8 +24,8 @@ public class DetalleFacturaEntity {
     @Column(name = "cant_Productos", nullable = false)
     private int cantProductos;
 
-    @Column(name = "total", nullable = false)
-    private Float total;
+    @Column(name = "total", nullable = false, precision = 15, scale = 2)
+    private BigDecimal total;
 
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "id_Factura", nullable = false) //FK

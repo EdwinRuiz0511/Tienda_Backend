@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Repository
@@ -15,13 +16,13 @@ public interface IFacturaRepository extends JpaRepository <FacturaEntity, Intege
 
     /**
      * Actualiza directamente el total de una factura en la BD sin cargarla en memoria. @Modifying indica
-     * que es un UPDATE; @Transactional asegura la transacción.Es más eficiente que un findById + set + save.
+     * que es un UPDATE; @Transactional asegura la transacción es más eficiente que un findById + set + save.
      */
 
     @Modifying
     @Transactional
     @Query("UPDATE FacturaEntity f SET f.totalFactura = :total WHERE f.id_Factura = :id")
-    void actualizarTotal(@Param("id") Integer id, @Param("total") Float total);
+    void actualizarTotal(@Param("id") Integer id, @Param("total") BigDecimal total);
 
     /**
      * Obtiene TODAS las facturas registradas en el sistema, pero trayendo de una sola vez

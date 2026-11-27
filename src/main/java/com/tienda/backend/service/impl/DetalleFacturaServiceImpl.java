@@ -15,6 +15,7 @@ import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -57,20 +58,16 @@ public class DetalleFacturaServiceImpl implements IDetalleFacturaService {
         detalleFacturaEnt.setFacturaEnt(facturaEnt);
         detalleFacturaEnt.setProductosEnt(productosEnt);
 
-        //Calcular Total
-        float total = (float) (detalleFacturaDto.getCantProductos() * productosEnt.getPrecio());
+        //Calcular Total del detalle (precio x cantidad)
+        BigDecimal total = calcularSubtotal(productosEnt.getPrecio(), detalleFacturaDto.getCantProductos());
         detalleFacturaEnt.setTotal(total);
 
         // Guardar en BD (DetalleFcatura)
         DetalleFacturaEntity guardado = iDetalleFacturaRepository.save(detalleFacturaEnt);
 
         // Actualizar factura tambien y acumular
-        Float totalActual = facturaEnt.getTotalFactura();
-        if (totalActual == null) {
-            totalActual = 0f;
-        }
-        float nuevoTotal = totalActual + total;
-
+        BigDecimal totalActual = obtenerTotalActual(facturaEnt);
+        BigDecimal nuevoTotal = totalActual.add(total);
         iFacturaRepository.actualizarTotal(facturaEnt.getId_Factura(), nuevoTotal);
 
         // Pasar de Entity -> DTO
@@ -121,7 +118,7 @@ public class DetalleFacturaServiceImpl implements IDetalleFacturaService {
         List<DetalleFacturaEntity> detallesGuardar = new ArrayList<>();
 
         // 8. Obtener total actual de la factura (si es null → 0)
-        float totalFactura = Optional.ofNullable(facturaEnt.getTotalFactura()).orElse(0f);
+        BigDecimal totalFactura = obtenerTotalActual(facturaEnt);
 
         // 9. Recorrer cada detalle enviado desde el cliente
         for(DetalleFacturaDTO detalleFacturaDto : listaDetallesFactura) {                                               // "Por cada elemento de tipo DetalleFacturaDTO que encuentre dentro de listaDetallesFactura, guárdalo temporalmente en la variable detalleFacturaDto."
@@ -140,14 +137,14 @@ public class DetalleFacturaServiceImpl implements IDetalleFacturaService {
             detalleFacturaEnt.setProductosEnt(productosEntity);
 
             // Calcular subtotal
-            Float subtotal  = (float) (detalleFacturaDto.getCantProductos() * productosEntity.getPrecio());
+            BigDecimal subtotal = calcularSubtotal(detalleFacturaDto.getPrecio(), detalleFacturaDto.getCantProductos());
             detalleFacturaEnt.setTotal(subtotal);
 
             // Agregar a lista de guardado
             detallesGuardar.add(detalleFacturaEnt);
 
             // Sumar al total acumulado
-            totalFactura += subtotal;
+            totalFactura = totalFactura.add(subtotal);
         }
 
         // 10. Guardar TODOS los detalles en una sola operación
@@ -162,5 +159,23 @@ public class DetalleFacturaServiceImpl implements IDetalleFacturaService {
                 .stream()
                 .map(iDetalleFacturaMapper :: toDTOBasico)
                 .collect(Collectors.toList());
+    }
+
+    //---------------------------------------------------------------------------------------------------------------------------------------------------------
+
+    // Multiplica precio x cantidad.
+    private BigDecimal calcularSubtotal(BigDecimal precio, int cantidad) {
+        BigDecimal cantidadDecimal = BigDecimal.valueOf(
+                cantidad);                                                      // Tenemos que pasar la cantidad que llega como int a BigDecimal
+        return precio.multiply(cantidadDecimal);
+    }
+
+    // Devuelve el total guardado de la factura; si viene null (filas viejas de la BD) lo trata como cero.
+    private BigDecimal obtenerTotalActual(FacturaEntity facturaEnt) {
+        BigDecimal totalActual = facturaEnt.getTotalFactura();
+        if (totalActual == null) {
+            return BigDecimal.ZERO;
+        }
+        return totalActual;
     }
 }

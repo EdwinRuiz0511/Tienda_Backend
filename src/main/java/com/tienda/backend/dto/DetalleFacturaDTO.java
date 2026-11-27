@@ -6,6 +6,8 @@ import jakarta.validation.constraints.Positive;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.math.BigDecimal;
+
 @Getter
 @Setter
 @JsonPropertyOrder({
@@ -27,7 +29,7 @@ public class DetalleFacturaDTO {
     @Positive(message = "La cantidad de productos debe ser mayor a cero")
     private int cantProductos;
 
-    private float total;                                                                                                // Este lo enviamos de vuelta, no lo recibe del frontend
+    private BigDecimal total;                                                                                                // Este lo enviamos de vuelta, no lo recibe del frontend
 
     @NotNull(message = "El ID de la factura es obligatorio")
     private Integer id_Factura;
@@ -39,7 +41,5 @@ public class DetalleFacturaDTO {
     private Long id_Usuario;
     private String nombreProducto;
     private String categoria;
-    private double precio;
-
-
+    private BigDecimal precio;
 }

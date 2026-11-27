@@ -7,6 +7,7 @@ import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.math.BigDecimal;
 import java.util.Set;
 
 @Getter
@@ -25,7 +26,7 @@ public class FacturaDTO {
 
     private int id_Factura;
 
-    private Float totalFactura;
+    private BigDecimal totalFactura;
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     private Set<DetalleFacturaDTO> listaDetallesFacturas;
