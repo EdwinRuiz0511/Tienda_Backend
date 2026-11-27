@@ -27,6 +27,9 @@ public class DetalleFacturaEntity {
     @Column(name = "total", nullable = false, precision = 15, scale = 2)
     private BigDecimal total;
 
+    @Column(name = "precio_unitario", nullable = false, precision = 15, scale = 2)
+    private BigDecimal precioUnitario;
+
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "id_Factura", nullable = false) //FK
     private FacturaEntity facturaEnt;

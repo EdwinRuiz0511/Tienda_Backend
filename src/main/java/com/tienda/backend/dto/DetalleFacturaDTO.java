@@ -14,7 +14,7 @@ import java.math.BigDecimal;
         "id_DetalleFac",
         "nombreProducto",
         "categoria",
-        "precio",
+        "precioUnitario",
         "cantProductos",
         "total",
         "id_Producto",
@@ -41,5 +41,7 @@ public class DetalleFacturaDTO {
     private Long id_Usuario;
     private String nombreProducto;
     private String categoria;
-    private BigDecimal precio;
+
+    // Precio del producto al momento de la venta (lo guarda el detalle, no cambia si el producto cambia de precio)
+    private BigDecimal precioUnitario;
 }

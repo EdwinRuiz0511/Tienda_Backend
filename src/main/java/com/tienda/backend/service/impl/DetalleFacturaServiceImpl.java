@@ -19,7 +19,6 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -57,6 +56,7 @@ public class DetalleFacturaServiceImpl implements IDetalleFacturaService {
         detalleFacturaEnt.setCantProductos(detalleFacturaDto.getCantProductos());
         detalleFacturaEnt.setFacturaEnt(facturaEnt);
         detalleFacturaEnt.setProductosEnt(productosEnt);
+        detalleFacturaEnt.setPrecioUnitario(productosEnt.getPrecio());
 
         //Calcular Total del detalle (precio x cantidad)
         BigDecimal total = calcularSubtotal(productosEnt.getPrecio(), detalleFacturaDto.getCantProductos());
@@ -135,9 +135,10 @@ public class DetalleFacturaServiceImpl implements IDetalleFacturaService {
             detalleFacturaEnt.setCantProductos(detalleFacturaDto.getCantProductos());
             detalleFacturaEnt.setFacturaEnt(facturaEnt);
             detalleFacturaEnt.setProductosEnt(productosEntity);
+            detalleFacturaEnt.setPrecioUnitario(productosEntity.getPrecio());
 
             // Calcular subtotal
-            BigDecimal subtotal = calcularSubtotal(detalleFacturaDto.getPrecio(), detalleFacturaDto.getCantProductos());
+            BigDecimal subtotal = calcularSubtotal(detalleFacturaEnt.getPrecioUnitario(), detalleFacturaDto.getCantProductos());
             detalleFacturaEnt.setTotal(subtotal);
 
             // Agregar a lista de guardado

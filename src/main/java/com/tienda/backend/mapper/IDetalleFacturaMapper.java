@@ -16,7 +16,6 @@ public interface IDetalleFacturaMapper {
     @Mapping(target = "id_Producto",     source = "productosEnt.id_Producto")
     @Mapping(target = "nombreProducto",  source = "productosEnt.nombreProducto")
     @Mapping(target = "categoria",       source = "productosEnt.categoria")
-    @Mapping(target = "precio",          source = "productosEnt.precio")
     DetalleFacturaDTO toDTOBasico(DetalleFacturaEntity detalleFacturaEnt);
 
 
