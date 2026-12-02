@@ -15,14 +15,20 @@ import java.util.List;
 public interface IFacturaRepository extends JpaRepository <FacturaEntity, Integer> {
 
     /**
-     * Actualiza directamente el total de una factura en la BD sin cargarla en memoria. @Modifying indica
-     * que es un UPDATE; @Transactional asegura la transacción es más eficiente que un findById + set + save.
+     * Suma un monto al total de la factura directamente en la BD (UPDATE atomico).
+     *
+     * Por que existe: si el total se leyera en Java, se sumara y se reescribiera, dos peticiones
+     * simultaneas sobre la misma factura podrian pisarse y perder una suma. Aqui la suma la hace
+     * MySQL con el valor que tiene en ese instante, y bloquea la fila hasta terminar la transaccion.
+     * COALESCE trata un total null (filas viejas) como cero.
+     *
+     * @param idFactura    identificador de la factura
+     * @param monto valor a sumar al total actual (precision 15, scale 2)
      */
-
     @Modifying
     @Transactional
-    @Query("UPDATE FacturaEntity f SET f.totalFactura = :total WHERE f.id_Factura = :id")
-    void actualizarTotal(@Param("id") Integer id, @Param("total") BigDecimal total);
+    @Query("UPDATE FacturaEntity f SET f.totalFactura = COALESCE(f.totalFactura, 0) + :monto WHERE f.id_Factura = :idFactura")
+    void sumarAlTotal(@Param("idFactura") Integer idFactura, @Param("monto") BigDecimal monto);
 
     /**
      * Obtiene TODAS las facturas registradas en el sistema, pero trayendo de una sola vez
