@@ -38,15 +38,15 @@ public class ProductoController {
         return ResponseEntity.ok(listarProductos);
     }
 
-    @PutMapping("/actualizarProducto/{id_Productos}")
-    public ResponseEntity<ProductosDTO> actualizarProducto(@PathVariable Long id_Productos, @Valid @RequestBody ProductosDTO productosDto) {
-        ProductosDTO productoActualizado = iProductoService.actualizarProducto(id_Productos, productosDto);
+    @PutMapping("/actualizarProducto/{idProducto}")
+    public ResponseEntity<ProductosDTO> actualizarProducto(@PathVariable Long idProducto, @Valid @RequestBody ProductosDTO productosDto) {
+        ProductosDTO productoActualizado = iProductoService.actualizarProducto(idProducto, productosDto);
         return ResponseEntity.ok(productoActualizado);
     }
 
-    @DeleteMapping("/eliminarProducto/{id_Productos}")
-    public ResponseEntity<Void> eliminarProducto (@PathVariable Long id_Productos) {
-        iProductoService.eliminarProducto(id_Productos);
+    @DeleteMapping("/eliminarProducto/{idProducto}")
+    public ResponseEntity<Void> eliminarProducto (@PathVariable Long idProducto) {
+        iProductoService.eliminarProducto(idProducto);
        return ResponseEntity.noContent().build();
     }
 }

@@ -81,11 +81,11 @@ public class UsuarioServiceImpl implements IUsuarioService {
 
     // Metodo para listar las Facturas de un Usuario por su ID
     @Override
-    public UsuarioDTO listar_Usuarios_Factu_PorId(Long id_Usuario) {
+    public UsuarioDTO listarUsuariosConFacturasPorId(Long idUsuario) {
 
         //Buscamos al Usuario por su Id en la BD
-        UsuarioEntity usuarioEnt = iUsuarioRepository.findByIdConFacturas(id_Usuario)
-                .orElseThrow(() -> new RecursoNoEncontradoException("Usuario con ID -> "+id_Usuario+" No encontrado"));
+        UsuarioEntity usuarioEnt = iUsuarioRepository.findByIdConFacturas(idUsuario)
+                .orElseThrow(() -> new RecursoNoEncontradoException("Usuario con ID -> "+ idUsuario +" No encontrado"));
 
         // Rechaza si quien pregunta no es ni el dueño de estos datos ni un ADMIN
         validarPropietarioOAdmin(usuarioEnt);
@@ -96,11 +96,11 @@ public class UsuarioServiceImpl implements IUsuarioService {
 
     //Metodo para listar un Usuario con sus Facturas y Detalles por su ID
     @Override
-    public UsuarioDTO listar_Usuarios_Factu_Detall_PorId(Long id_Usuario) {
+    public UsuarioDTO listarUsuariosConFacturasYDetallesPorId(Long idUsuario) {
 
         //Buscamos al Usuario por su Id en la BD
-        UsuarioEntity usuarioEnt = iUsuarioRepository.findByIdConFacturasYDetalles(id_Usuario)
-                .orElseThrow(() -> new RecursoNoEncontradoException("Usuario con ID -> "+id_Usuario+ " No encontrado"));
+        UsuarioEntity usuarioEnt = iUsuarioRepository.findByIdConFacturasYDetalles(idUsuario)
+                .orElseThrow(() -> new RecursoNoEncontradoException("Usuario con ID -> "+ idUsuario + " No encontrado"));
 
         // Rechaza si quien pregunta no es ni el dueño de estos datos ni un ADMIN
         validarPropietarioOAdmin(usuarioEnt);
@@ -111,10 +111,10 @@ public class UsuarioServiceImpl implements IUsuarioService {
 
     @Override
     @Transactional
-    public UsuarioDTO actuzalizarUsuario(Long id_Usuario, UsuarioDTO usuarioDto) {
+    public UsuarioDTO actualizarUsuario(Long idUsuario, UsuarioDTO usuarioDto) {
 
-        UsuarioEntity usuarioEnt = iUsuarioRepository.findById(id_Usuario)
-                .orElseThrow(() -> new RecursoNoEncontradoException("Usuario con ID -> "+id_Usuario+ " No encontrado"));
+        UsuarioEntity usuarioEnt = iUsuarioRepository.findById(idUsuario)
+                .orElseThrow(() -> new RecursoNoEncontradoException("Usuario con ID -> "+idUsuario+ " No encontrado"));
 
         // DTO → ENTITY (actualización)
         iUsuarioMapper.actualizarUsuario(usuarioDto, usuarioEnt);
@@ -128,11 +128,11 @@ public class UsuarioServiceImpl implements IUsuarioService {
 
     @Override
     @Transactional
-    public void eliminarUsuario(Long id_Usuario) {
+    public void eliminarUsuario(Long idUsuario) {
         // BASE DE DATOS → ENTITY
         // Se valida que el usuario exista antes de eliminar
-        UsuarioEntity usuarioEnt = iUsuarioRepository.findById(id_Usuario).
-                orElseThrow(() -> new RecursoNoEncontradoException("Usuario con ID -> "+ id_Usuario +" No encontrado"));
+        UsuarioEntity usuarioEnt = iUsuarioRepository.findById(idUsuario).
+                orElseThrow(() -> new RecursoNoEncontradoException("Usuario con ID -> "+ idUsuario +" No encontrado"));
 
         // Se elimina el registro
         iUsuarioRepository.delete(usuarioEnt);

@@ -18,8 +18,8 @@ public class CargaCsvEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_CargaCsv")
-    private Long id_Carga;
+    @Column(name = "idCargaCsv")
+    private Long idCarga;
 
     @Column(name = "nombreArchivo")
     private String nombreArchivo;
@@ -45,7 +45,7 @@ public class CargaCsvEntity {
 
     // Relacion con la entidad de Usuario
     @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "id_Usuario")
+    @JoinColumn(name = "idUsuario") //FK
     private UsuarioEntity usuarioEnt;
 
 

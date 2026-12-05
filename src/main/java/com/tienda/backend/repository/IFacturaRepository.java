@@ -27,7 +27,7 @@ public interface IFacturaRepository extends JpaRepository <FacturaEntity, Intege
      */
     @Modifying
     @Transactional
-    @Query("UPDATE FacturaEntity f SET f.totalFactura = COALESCE(f.totalFactura, 0) + :monto WHERE f.id_Factura = :idFactura")
+    @Query("UPDATE FacturaEntity f SET f.totalFactura = COALESCE(f.totalFactura, 0) + :monto WHERE f.idFactura = :idFactura")
     void sumarAlTotal(@Param("idFactura") Integer idFactura, @Param("monto") BigDecimal monto);
 
     /**

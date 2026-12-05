@@ -14,7 +14,7 @@ public interface IUsuarioRepository extends JpaRepository <UsuarioEntity, Long> 
     Optional<UsuarioEntity> findByUsername(String username);
 
     // Trae usuario + facturas en una sola consulta
-    @Query("SELECT u FROM UsuarioEntity u LEFT JOIN FETCH u.listaDeFacturas WHERE u.id_Usuario = :id")
+    @Query("SELECT u FROM UsuarioEntity u LEFT JOIN FETCH u.listaDeFacturas WHERE u.idUsuario = :id")
     Optional<UsuarioEntity> findByIdConFacturas(@Param("id") Long id);
 
     // Trae usuario + facturas + detalles en una sola consulta
@@ -22,6 +22,6 @@ public interface IUsuarioRepository extends JpaRepository <UsuarioEntity, Long> 
             "LEFT JOIN FETCH u.listaDeFacturas f " +
             "LEFT JOIN FETCH f.listaDetallesFacturas d " +
             "LEFT JOIN FETCH d.productosEnt " +
-            "WHERE u.id_Usuario = :id")
+            "WHERE u.idUsuario = :id")
     Optional<UsuarioEntity> findByIdConFacturasYDetalles(@Param("id") Long id);
 }

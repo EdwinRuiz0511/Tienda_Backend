@@ -49,7 +49,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         if (jwtService.tokenEsValido(token)) {                                                                          // Primero valida de forma segura que el token no esté vencido ni falsificado.(ya tiene try/catch adentro)
             String username = jwtService.extraerUsername(token);                                                        // Solo si es válido, extrae el username
 
-            if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {                   // Evita re-autenticar si ya hay una autenticación en curso
+            if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {                   // Seguridad: Solo autenticamos si el contexto está vacío. Si ya hay un usuario, no volvemos a consultar la BD ni sobrescribimos la sesión.
                 try {
                     UserDetails userDetails = customUserDetailsService.loadUserByUsername(username);                    // Carga los datos reales del usuario desde la base de datos
 

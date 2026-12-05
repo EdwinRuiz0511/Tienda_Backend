@@ -13,7 +13,7 @@ public interface IProductoService {
 
     List<ProductosDTO> listarProductos();
 
-    ProductosDTO actualizarProducto(Long id_Productos, ProductosDTO productosDto);
+    ProductosDTO actualizarProducto(Long idProducto, ProductosDTO productosDto);
 
-    void eliminarProducto(Long id_Productos);
+    void eliminarProducto(Long idProducto);
 }

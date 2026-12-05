@@ -21,14 +21,16 @@ public class FacturaEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_Factura")
-    private int id_Factura;
+    @Column(name = "idFactura")
+    private Integer idFactura;
 
     @Column(name = "totalFactura", precision = 15, scale = 2)
     private BigDecimal totalFactura = BigDecimal.ZERO;
 
+    // Relaciones: ---------------------------------------------------------------------------------------------------------------------
+
     @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "id_Usuario") //FK
+    @JoinColumn(name = "idUsuario", nullable = false) //FK
     private UsuarioEntity usuarioEnt;
 
     @OneToMany(mappedBy = "facturaEnt", cascade = CascadeType.ALL, fetch = FetchType.LAZY)

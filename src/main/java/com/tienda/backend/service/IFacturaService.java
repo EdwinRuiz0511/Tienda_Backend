@@ -11,7 +11,7 @@ public interface IFacturaService {
 
     List<FacturaDTO> listarFacturasDto();
 
-    FacturaDTO actuzalizarFactura(Integer id_Factura, FacturaDTO facturaDto);
+    FacturaDTO actualizarFactura(Integer idFactura, FacturaDTO facturaDto);
 
-    void eliminarFactura(Integer id_Factura);
+    void eliminarFactura(Integer idFactura);
 }

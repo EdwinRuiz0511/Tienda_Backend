@@ -13,8 +13,8 @@ import java.util.Set;
 @Getter
 @Setter
 @JsonPropertyOrder({                                                                                                    // Orden en que aparecen los campos en el JSON de respuesta
-        "id_Factura",
-        "id_Usuario",
+        "idFactura",
+        "idUsuario",
         "nombre",
         "apellido",
         "telefono",
@@ -24,7 +24,7 @@ import java.util.Set;
 })
 public class FacturaDTO {
 
-    private int id_Factura;
+    private Integer idFactura;
 
     private BigDecimal totalFactura;
 
@@ -32,7 +32,7 @@ public class FacturaDTO {
     private Set<DetalleFacturaDTO> listaDetallesFacturas;
 
     @NotNull(message = "El Id de Usuario es obligatorio, para saber a quien pertenece la factura")
-    private Long id_Usuario;
+    private Long idUsuario;
 
     // Estos datos los usamos para mostrarlos al momento de agregarFactura
     @JsonInclude(JsonInclude.Include.NON_NULL)                                                                          // Se omiten del JSON si son null.

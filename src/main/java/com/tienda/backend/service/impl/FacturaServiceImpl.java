@@ -35,8 +35,8 @@ public class FacturaServiceImpl implements IFacturaService {
     @Override
     public FacturaDTO agregarFactura(FacturaDTO facturaDto) {
         // 1. Buscar el usuario REAL desde la BD
-        UsuarioEntity usuarioEnt = iUsuarioRepository.findById(facturaDto.getId_Usuario()).
-                orElseThrow(() -> new RecursoNoEncontradoException("Usuario con ID °"+facturaDto.getId_Usuario()+"° No existe"));
+        UsuarioEntity usuarioEnt = iUsuarioRepository.findById(facturaDto.getIdUsuario()).
+                orElseThrow(() -> new RecursoNoEncontradoException("Usuario con ID °"+facturaDto.getIdUsuario()+"° No existe"));
 
         // 2. Crear la Factura, DTO → Entity
         FacturaEntity facturaEnt = iFacturaMapper.toEntity(facturaDto);
@@ -73,14 +73,15 @@ public class FacturaServiceImpl implements IFacturaService {
 
     @Override
     @Transactional
-    public FacturaDTO actuzalizarFactura(Integer id_Factura, FacturaDTO facturaDto) {
+    public FacturaDTO actualizarFactura(Integer idFactura, FacturaDTO facturaDto) {
 
         // Se valida que la factura exista antes de actualizar.
-        FacturaEntity facturaEnt = iFacturaRepository.findById(id_Factura).
-                orElseThrow(() -> new RecursoNoEncontradoException("Factura con ID -> "+ id_Factura +" No encontrada"));
+        FacturaEntity facturaEnt = iFacturaRepository.findById(idFactura).
+                orElseThrow(() -> new RecursoNoEncontradoException("Factura con ID -> "+ idFactura +" No encontrada"));
 
-        UsuarioEntity usuarioEnt = iUsuarioRepository.findById(facturaDto.getId_Usuario())
-                .orElseThrow(() -> new RecursoNoEncontradoException("Usuario con ID --> °"+facturaDto.getId_Usuario()+"° No existe"));
+        // Se valida que el Usuario exista antes de actualizar.
+        UsuarioEntity usuarioEnt = iUsuarioRepository.findById(facturaDto.getIdUsuario())
+                .orElseThrow(() -> new RecursoNoEncontradoException("Usuario con ID --> °"+facturaDto.getIdUsuario()+"° No existe"));
 
         // DTO → ENTITY (actualización)
         iFacturaMapper.actualizarFactura(facturaDto, facturaEnt);
@@ -95,11 +96,11 @@ public class FacturaServiceImpl implements IFacturaService {
 
     @Override
     @Transactional
-    public void eliminarFactura(Integer id_Factura) {
+    public void eliminarFactura(Integer idFactura) {
 
         // Se valida que la factura exista antes de eliminar.
-        FacturaEntity facturaEnt = iFacturaRepository.findById(id_Factura).
-                orElseThrow(() -> new RecursoNoEncontradoException("Factura con ID -> "+ id_Factura +" No encontrada"));
+        FacturaEntity facturaEnt = iFacturaRepository.findById(idFactura).
+                orElseThrow(() -> new RecursoNoEncontradoException("Factura con ID -> "+ idFactura +" No encontrada"));
 
         // Se elimina la Factura.
         iFacturaRepository.delete(facturaEnt);

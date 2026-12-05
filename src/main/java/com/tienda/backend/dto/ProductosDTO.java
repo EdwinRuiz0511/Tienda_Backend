@@ -1,5 +1,6 @@
 package com.tienda.backend.dto;
 
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -11,9 +12,16 @@ import java.math.BigDecimal;
 
 @Getter
 @Setter
+@JsonPropertyOrder({
+        "idProducto",
+        "nombreProducto",
+        "categoria",
+        "precio"
+})
+
 public class ProductosDTO {
 
-    private Long id_Producto;
+    private Long idProducto;
 
     @NotBlank(message = "El nombre del producto es obligatorio")
     private String nombreProducto;

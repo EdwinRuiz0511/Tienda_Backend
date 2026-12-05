@@ -108,10 +108,10 @@ public class ProductoServiceImpl implements IProductoService {
 
     @Override
     @Transactional
-    public ProductosDTO actualizarProducto(Long id_Productos, ProductosDTO productosDto) {
+    public ProductosDTO actualizarProducto(Long idProducto, ProductosDTO productosDto) {
 
-        ProductosEntity productosEnt = iProductosRepository.findById(id_Productos)
-                .orElseThrow(() -> new RecursoNoEncontradoException("Producto con ID --> "+id_Productos+" No encontrado"));
+        ProductosEntity productosEnt = iProductosRepository.findById(idProducto)
+                .orElseThrow(() -> new RecursoNoEncontradoException("Producto con ID --> "+ idProducto +" No encontrado"));
 
         // DTO → ENTITY (actualización)
         productoMapper.actualizarProducto(productosDto, productosEnt);
@@ -128,15 +128,15 @@ public class ProductoServiceImpl implements IProductoService {
 
     @Override
     @Transactional
-    public void eliminarProducto(Long id_Productos) {
+    public void eliminarProducto(Long idProducto) {
 
         // Se valida que el producto exista antes de eliminar
-        ProductosEntity productosEnt = iProductosRepository.findById(id_Productos)
-                .orElseThrow(() -> new RecursoNoEncontradoException("Producto con ID --> "+id_Productos+" No encontrado"));
+        ProductosEntity productosEnt = iProductosRepository.findById(idProducto)
+                .orElseThrow(() -> new RecursoNoEncontradoException("Producto con ID --> "+ idProducto +" No encontrado"));
 
-        long cantidadDetalles = iDetalleFacturaRepository.contarDetallesPorProducto(id_Productos);
+        long cantidadDetalles = iDetalleFacturaRepository.contarDetallesPorProducto(idProducto);
         if (cantidadDetalles > 0) {
-            throw new RecursoEnUsoException("No se puede eliminar el producto °"+productosEnt.getNombreProducto()+"° con ID --> "+id_Productos+" porque tiene "+cantidadDetalles+" detalles de factura registrados");
+            throw new RecursoEnUsoException("No se puede eliminar el producto °"+productosEnt.getNombreProducto()+"° con ID --> "+ idProducto +" porque tiene "+cantidadDetalles+" detalles de factura registrados");
         }
 
         // Se elimina el producto

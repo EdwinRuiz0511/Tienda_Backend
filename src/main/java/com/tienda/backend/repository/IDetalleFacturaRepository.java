@@ -9,6 +9,6 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface IDetalleFacturaRepository extends JpaRepository<DetalleFacturaEntity, Long> {
 
-    @Query("SELECT COUNT(d) from DetalleFacturaEntity d WHERE d.productosEnt.id_Producto = :id_producto")
-    long contarDetallesPorProducto(@Param("id_producto") Long id_Producto);
+    @Query("SELECT COUNT(d) from DetalleFacturaEntity d WHERE d.productosEnt.idProducto = :idProducto")
+    long contarDetallesPorProducto(@Param("idProducto") Long idProducto);
 }

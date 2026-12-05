@@ -82,7 +82,7 @@ public class CsvProcesadorService {
             // Guarda todos los productos en la base de datos
             iProductosRepository.saveAll(productosSinDuplicados.values());                                              // Utilizamos .values ya que extrae solo los productos (valores) del mapa, porque saveAll() espera una coleccion, no un Map
 
-            // Actualiza el registro de seguimiento: pasa de PENDIENTE a EXITOSOfi
+            // Actualiza el registro de seguimiento: pasa de PENDIENTE a EXITOSO
             // guardando cuántas filas traía el archivo original y cuántos productos se guardaron de verdad
             iCargaCsvService.marcarComoExitosa(idCarga, filas.size(), productosSinDuplicados.size());
 

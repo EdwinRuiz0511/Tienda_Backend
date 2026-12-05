@@ -26,11 +26,11 @@ public interface IUsuarioMapper {
     UsuarioDTO toDTOBasico(UsuarioEntity usuarioEnt);
 
     // nombreRol necesita @Mapping porque hay que atravesar rolEnt para llegar a él.
-    // El resto de campos (id_Usuario, nombre, apellido, sexo, telefono, username,
+    // El resto de campos (idUsuario, nombre, apellido, sexo, telefono, username,
     // password, listaDeFacturas) MapStruct los conecta automáticamente por nombre.
 
     // Convierte el usuario junto con sus facturas (sin incluir sus detalles).
-    // Usado por: listar_Usuarios_Factu_PorId
+    // Usado por: listarUsuariosConFacturasPorId
     @Named("usuarioConFacturas")
     @Mapping(target = "password", ignore = true)
     @Mapping(target = "listaDeFacturas", source = "listaDeFacturas", qualifiedByName = "facturaSinDetallesNiUsuario")
@@ -38,17 +38,17 @@ public interface IUsuarioMapper {
     UsuarioDTO toDTOConFacturas(UsuarioEntity usuarioEnT);
 
     // Convierte Usuario CON facturas Y detalles --> Usuario + Facturas + Detalles
-    // Usado por: listar_Usuarios_Factu_Detall_PorId
+    // Usado por: listarUsuariosConFacturasYDetallesPorId
     @Named("usuarioCompleto")
     @Mapping(target = "password", ignore = true)
     @Mapping(target = "listaDeFacturas", source = "listaDeFacturas", qualifiedByName = "facturaConDetalles")
     @Mapping(target = "nombreRol", source = "rolEnt.nombreRol")
     UsuarioDTO toDTOCompleto(UsuarioEntity usuarioEnt);
 
-    // Ignora id_Usuario (autoincremental) y campos de seguridad que nunca
+    // Ignora idUsuario (autoincremental) y campos de seguridad que nunca
     // deben modificarse desde un DTO de actualización
     // Actualiza únicamente los campos editables del usuario.
-    @Mapping(target = "id_Usuario", ignore = true)
+    @Mapping(target = "idUsuario", ignore = true)
     @Mapping(target = "username", ignore = true)
     @Mapping(target = "password", ignore = true)
     @Mapping(target = "rolEnt", ignore = true)

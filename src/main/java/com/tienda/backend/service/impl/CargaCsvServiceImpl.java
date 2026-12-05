@@ -35,7 +35,7 @@ public class CargaCsvServiceImpl implements ICargaCsvService {
 
         CargaCsvEntity guardada = iCargaCsvRepository.save(cargaCsvEnt);
 
-        return guardada.getId_Carga();
+        return guardada.getIdCarga();
     }
 
     @Override

@@ -43,12 +43,12 @@ public class DetalleFacturaServiceImpl implements IDetalleFacturaService {
     public DetalleFacturaDTO agregarDetalleFactura(DetalleFacturaDTO detalleFacturaDto) {
 
         // Buscar factura
-        FacturaEntity facturaEnt = iFacturaRepository.findById(detalleFacturaDto.getId_Factura()).
-                orElseThrow(() -> new RecursoNoEncontradoException("Factura con ID --> °"+detalleFacturaDto.getId_Factura()+"° No encontrado"));
+        FacturaEntity facturaEnt = iFacturaRepository.findById(detalleFacturaDto.getIdFactura()).
+                orElseThrow(() -> new RecursoNoEncontradoException("Factura con ID --> °"+detalleFacturaDto.getIdFactura()+"° No encontrado"));
 
         // Buscar Producto
-        ProductosEntity productosEnt = iProductosRepository.findById(detalleFacturaDto.getId_Producto()).
-                orElseThrow(() -> new RecursoNoEncontradoException("Producto con ID --> °"+detalleFacturaDto.getId_Producto()+"° NO encontrado"));
+        ProductosEntity productosEnt = iProductosRepository.findById(detalleFacturaDto.getIdProducto()).
+                orElseThrow(() -> new RecursoNoEncontradoException("Producto con ID --> °"+detalleFacturaDto.getIdProducto()+"° NO encontrado"));
 
 
         // Crear Entidad de DetallesFactura DTO → Entity:
@@ -66,7 +66,7 @@ public class DetalleFacturaServiceImpl implements IDetalleFacturaService {
         DetalleFacturaEntity guardado = iDetalleFacturaRepository.save(detalleFacturaEnt);
 
         // Sumar el total del detalle al total de la factura (lo suma MySQL)
-        iFacturaRepository.sumarAlTotal(facturaEnt.getId_Factura(), totalAgregado);
+        iFacturaRepository.sumarAlTotal(facturaEnt.getIdFactura(), totalAgregado);
 
         // Pasar de Entity -> DTO
         DetalleFacturaDTO respuesta = iDetalleFacturaMapper.toDTOBasico(guardado);
@@ -84,11 +84,11 @@ public class DetalleFacturaServiceImpl implements IDetalleFacturaService {
         }
 
         // 2. Obtener el id de la factura del primer elemento, se asume que todos los detalles pertenecen a la misma factura
-        Integer facturaId = listaDetallesFactura.get(0).getId_Factura();
+        Integer facturaId = listaDetallesFactura.get(0).getIdFactura();
 
         // Verificamos que TODOS los detalles enviados correspondan a la misma factura.
         boolean mismaFactura = listaDetallesFactura.stream()
-                .allMatch(detalle -> detalle.getId_Factura().equals(facturaId));
+                .allMatch(detalle -> detalle.getIdFactura().equals(facturaId));
 
         if (!mismaFactura) {
             throw new SolicitudInvalidaException("Todos los detalles deben pertenecer a la misma factura");
@@ -100,7 +100,7 @@ public class DetalleFacturaServiceImpl implements IDetalleFacturaService {
 
         // 4. Obtener lista de IDs de productos (sin repetir) -> O(n)
                 List<Long> idsProductos = listaDetallesFactura.stream()                                                 // Recorre la lista
-                .map(DetalleFacturaDTO :: getId_Producto)                                                               // extrae solo los IDs
+                .map(DetalleFacturaDTO :: getIdProducto)                                                                // extrae solo los IDs
                 .distinct()                                                                                             // elimina los repetidos
                 .collect(Collectors.toList());                                                                          // devuelve la lista final
 
@@ -109,7 +109,7 @@ public class DetalleFacturaServiceImpl implements IDetalleFacturaService {
 
         // 6. Convertir lista de productos en mapa para búsqueda rápida -> O(n)
         Map<Long, ProductosEntity> mapaProductosEnt = productosEnt.stream()
-                .collect(Collectors.toMap(ProductosEntity :: getId_Producto,                                            // Clave: Usa el id_Producto como clave
+                .collect(Collectors.toMap(ProductosEntity :: getIdProducto,                                             // Clave: Usa el idProducto como clave
                         productos -> productos));                                                          // Valor: El valor es el producto completo
 
         // 7. Lista donde guardaremos los detalles listos para insertar
@@ -121,11 +121,11 @@ public class DetalleFacturaServiceImpl implements IDetalleFacturaService {
         // 9. Recorrer cada detalle enviado desde el cliente
         for(DetalleFacturaDTO detalleFacturaDto : listaDetallesFactura) {                                               // "Por cada elemento de tipo DetalleFacturaDTO que encuentre dentro de listaDetallesFactura, guárdalo temporalmente en la variable detalleFacturaDto."
             // Buscar producto en el mapa -> O(1)
-            ProductosEntity productosEntity = mapaProductosEnt.get(detalleFacturaDto.getId_Producto());
+            ProductosEntity productosEntity = mapaProductosEnt.get(detalleFacturaDto.getIdProducto());
 
             // Si no existe el producto → error
             if (productosEntity == null) {
-                throw new RecursoNoEncontradoException("Producto con ID --> °"+detalleFacturaDto.getId_Producto()+"° NO encontrado");
+                throw new RecursoNoEncontradoException("Producto con ID --> °"+detalleFacturaDto.getIdProducto()+"° NO encontrado");
             }
 
             // Crear entidad detalle

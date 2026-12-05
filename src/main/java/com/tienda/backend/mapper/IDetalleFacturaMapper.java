@@ -11,9 +11,9 @@ import java.util.Set;
 @Mapper(componentModel = "spring")
 public interface IDetalleFacturaMapper {
 
-    @Mapping(target = "id_Usuario", source = "facturaEnt.usuarioEnt.id_Usuario")
-    @Mapping(target = "id_Factura", source = "facturaEnt.id_Factura")
-    @Mapping(target = "id_Producto",     source = "productosEnt.id_Producto")
+    @Mapping(target = "idUsuario", source = "facturaEnt.usuarioEnt.idUsuario")
+    @Mapping(target = "idFactura", source = "facturaEnt.idFactura")
+    @Mapping(target = "idProducto",     source = "productosEnt.idProducto")
     @Mapping(target = "nombreProducto",  source = "productosEnt.nombreProducto")
     @Mapping(target = "categoria",       source = "productosEnt.categoria")
     DetalleFacturaDTO toDTOBasico(DetalleFacturaEntity detalleFacturaEnt);

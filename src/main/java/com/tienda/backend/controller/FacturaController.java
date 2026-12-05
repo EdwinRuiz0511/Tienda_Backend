@@ -28,15 +28,15 @@ public class FacturaController {
         return ResponseEntity.ok(facturaDto);
     }
 
-    @PutMapping("/actualizarFactura/{id_Factura}")
-    public ResponseEntity<FacturaDTO> actualizarFactura (@PathVariable Integer id_Factura,@Valid @RequestBody FacturaDTO facturaDto) {
-        FacturaDTO facturaActualizada  = iFacturaService.actuzalizarFactura(id_Factura, facturaDto);
+    @PutMapping("/actualizarFactura/{idFactura}")
+    public ResponseEntity<FacturaDTO> actualizarFactura (@PathVariable Integer idFactura,@Valid @RequestBody FacturaDTO facturaDto) {
+        FacturaDTO facturaActualizada  = iFacturaService.actualizarFactura(idFactura, facturaDto);
         return ResponseEntity.ok(facturaActualizada);
     }
 
-    @DeleteMapping("/eliminar/{id_Factura}")
-    public ResponseEntity<Void> eliminarFactura(@PathVariable Integer id_Factura) {
-        iFacturaService.eliminarFactura(id_Factura);
+    @DeleteMapping("/eliminar/{idFactura}")
+    public ResponseEntity<Void> eliminarFactura(@PathVariable Integer idFactura) {
+        iFacturaService.eliminarFactura(idFactura);
         return ResponseEntity.noContent().build();
     }
 }

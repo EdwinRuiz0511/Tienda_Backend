@@ -11,34 +11,35 @@ import java.math.BigDecimal;
 @Getter
 @Setter
 @JsonPropertyOrder({
-        "id_DetalleFac",
+        "idDetalleFac",
         "nombreProducto",
         "categoria",
         "precioUnitario",
         "cantProductos",
         "total",
-        "id_Producto",
-        "id_Factura",
-        "id_Usuario"
+        "idProducto",
+        "idFactura",
+        "idUsuario"
 })
 
 public class DetalleFacturaDTO {
 
-    private Long id_DetalleFac;
+    private Long idDetalleFac;
 
+    @NotNull(message = "La cantidad de productos es obligatoria")
     @Positive(message = "La cantidad de productos debe ser mayor a cero")
-    private int cantProductos;
+    private Integer cantProductos;
 
     private BigDecimal total;                                                                                                // Este lo enviamos de vuelta, no lo recibe del frontend
 
     @NotNull(message = "El ID de la factura es obligatorio")
-    private Integer id_Factura;
+    private Integer idFactura;
 
     @NotNull(message = "El ID del producto es obligatorio")
-    private Long id_Producto;
+    private Long idProducto;
 
     // CAMPO SOLO PARA MOSTRAR DATOS DE LA TABLA PRODUCTOS Y USUARIOS
-    private Long id_Usuario;
+    private Long idUsuario;
     private String nombreProducto;
     private String categoria;
 

@@ -20,8 +20,8 @@ public class UsuarioEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_Usuario")
-    private Long id_Usuario; //PK
+    @Column(name = "idUsuario")
+    private Long idUsuario; //PK
 
     @Column(name = "nombre", nullable = false)
     private String nombre;
@@ -42,7 +42,7 @@ public class UsuarioEntity {
     @Column(name = "password", nullable = false)
     private String password;
 
-    // Relaciones
+    // Relaciones ------------------------------------------------------------------------------------------------------
 
     // Relacion con la tabla FacturaEntity
     @OneToMany(mappedBy = "usuarioEnt", fetch = FetchType.LAZY)
@@ -51,7 +51,7 @@ public class UsuarioEntity {
 
     //Relacion con la tabla RolEntity
     @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "id_Rol")
+    @JoinColumn(name = "idRol", nullable = false) //FK
     private RolEntity rolEnt;
 }
 

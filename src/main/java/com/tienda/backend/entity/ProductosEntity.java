@@ -21,8 +21,8 @@ public class ProductosEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_Productos")
-    private Long id_Producto;
+    @Column(name = "idProductos")
+    private Long idProducto;
 
     @Column(name = "nombreProducto", unique = true, nullable = false)
     private String nombreProducto;

@@ -23,33 +23,33 @@ public class UsuarioController {
 //    }
 
     @GetMapping("/listarUsuarios")
-    public ResponseEntity<List<UsuarioDTO>> ListarUsuarios() {
+    public ResponseEntity<List<UsuarioDTO>> listarUsuarios() {
         List<UsuarioDTO> usuarioDTOS = iUsuarioService.listarUsuarios();
         return ResponseEntity.ok(usuarioDTOS);
     }
 
     @GetMapping("/listarUsuariosConFacturas/{idUsuario}")
-    public ResponseEntity<UsuarioDTO> ListarUsuariosConFactuPorId(@PathVariable Long idUsuario) {
-        UsuarioDTO usuarioDto = iUsuarioService.listar_Usuarios_Factu_PorId(idUsuario);
+    public ResponseEntity<UsuarioDTO> listarUsuariosConFacturasPorId(@PathVariable Long idUsuario) {
+        UsuarioDTO usuarioDto = iUsuarioService.listarUsuariosConFacturasPorId(idUsuario);
         return ResponseEntity.ok(usuarioDto);
     }
 
-    @GetMapping("/listarUsuariosConFacturasYDetalles/{id_Usuario}")
-    public ResponseEntity<UsuarioDTO> ListarUsuariosConFactuYDetallPorId (@PathVariable Long id_Usuario) {
-       UsuarioDTO usuarioDto = iUsuarioService.listar_Usuarios_Factu_Detall_PorId(id_Usuario);
+    @GetMapping("/listarUsuariosConFacturasYDetalles/{idUsuario}")
+    public ResponseEntity<UsuarioDTO> listarUsuariosConFacturasYDetallesPorId(@PathVariable Long idUsuario) {
+       UsuarioDTO usuarioDto = iUsuarioService.listarUsuariosConFacturasYDetallesPorId(idUsuario);
        return ResponseEntity.ok(usuarioDto);
     }
 
 
-    @PutMapping("/actualizar/{id_Usuario}")
-    public ResponseEntity<UsuarioDTO> actualizarUsuario(@PathVariable Long id_Usuario, @Valid @RequestBody UsuarioDTO usuarioDto) {
-        UsuarioDTO usuarioActualizado = iUsuarioService.actuzalizarUsuario(id_Usuario, usuarioDto);
+    @PutMapping("/actualizar/{idUsuario}")
+    public ResponseEntity<UsuarioDTO> actualizarUsuario(@PathVariable Long idUsuario, @Valid @RequestBody UsuarioDTO usuarioDto) {
+        UsuarioDTO usuarioActualizado = iUsuarioService.actualizarUsuario(idUsuario, usuarioDto);
         return  ResponseEntity.ok(usuarioActualizado);
     }
 
-    @DeleteMapping("/eliminar/{id_Usuario}")
-    public ResponseEntity<Void> eliminarUsuario (@PathVariable Long id_Usuario) {
-        iUsuarioService.eliminarUsuario(id_Usuario);
+    @DeleteMapping("/eliminar/{idUsuario}")
+    public ResponseEntity<Void> eliminarUsuario (@PathVariable Long idUsuario) {
+        iUsuarioService.eliminarUsuario(idUsuario);
         return ResponseEntity.noContent().build();
     }
 }

@@ -16,8 +16,8 @@ public class RolEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_Rol")
-    private Long id_Rol;
+    @Column(name = "idRol")
+    private Long idRol;
 
     @Column(name = "nombreRol")
     private String nombreRol; // ADMIN, USER

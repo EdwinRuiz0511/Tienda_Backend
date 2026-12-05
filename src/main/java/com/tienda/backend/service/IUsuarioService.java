@@ -13,12 +13,12 @@ public interface IUsuarioService {
 
     List<UsuarioDTO> listarUsuarios();
 
-    UsuarioDTO listar_Usuarios_Factu_PorId(Long id_Usuario);
+    UsuarioDTO listarUsuariosConFacturasPorId(Long idUsuario);
 
-    UsuarioDTO listar_Usuarios_Factu_Detall_PorId(Long id_Usuario);
+    UsuarioDTO listarUsuariosConFacturasYDetallesPorId(Long idUsuario);
 
-    UsuarioDTO actuzalizarUsuario(Long id_Usuario, UsuarioDTO usuarioDto);
+    UsuarioDTO actualizarUsuario(Long idUsuario, UsuarioDTO usuarioDto);
 
-    void eliminarUsuario(Long id_Usuario);
+    void eliminarUsuario(Long idUsuario);
 
 }

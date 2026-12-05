@@ -13,7 +13,7 @@ import java.util.Set;
 @Getter
 @Setter
 @JsonPropertyOrder({                                                                                                    // Orden en que aparecen los campos en el JSON de respuesta
-        "id_Usuario",
+        "idUsuario",
         "nombre",
         "apellido",
         "sexo",
@@ -24,7 +24,7 @@ import java.util.Set;
 })
 public class UsuarioDTO {
 
-    private Long id_Usuario;
+    private Long idUsuario;
 
     @NotBlank(message = "El nombre es obligatorio")
     private String nombre;
@@ -46,6 +46,6 @@ public class UsuarioDTO {
 
     private String nombreRol;
 
-    @JsonInclude(JsonInclude.Include.NON_NULL) // Solo desaparece si está en null
+    @JsonInclude(JsonInclude.Include.NON_NULL)                                                                         // JsonInclude.Include.NON_EMPTY: Solo desaparece si está en null. Y Usamos NON_EMPTY (no NON_NULL) para que desaparezca cuando la lista esté vacía
     private Set<FacturaDTO> listaDeFacturas;
 }

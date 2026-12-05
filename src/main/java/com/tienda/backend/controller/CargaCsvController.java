@@ -16,9 +16,9 @@ public class CargaCsvController {
     @Autowired
     private ICargaCsvService iCargaCsvService;
 
-    @GetMapping("estado/{id_Carga}")
-    public ResponseEntity<CargaCsvDTO> consultarEstado(@PathVariable Long id_Carga) {
-        CargaCsvDTO cargaCsvDto = iCargaCsvService.consultarEstado(id_Carga);
+    @GetMapping("estado/{idCarga}")
+    public ResponseEntity<CargaCsvDTO> consultarEstado(@PathVariable Long idCarga) {
+        CargaCsvDTO cargaCsvDto = iCargaCsvService.consultarEstado(idCarga);
         return ResponseEntity.ok(cargaCsvDto);
     }
 }

@@ -15,16 +15,16 @@ import java.util.Set;
 @Mapper(componentModel = "spring", uses = {IDetalleFacturaMapper.class})
 public interface IFacturaMapper {
 
-    // Dto -> Entity, ignoramos id_Factura porque es autoincremental, y usuarioEnt para id_Usuario ya que lo manejamos desde el service
-    // y totalFactura porque es un valor calculado por el sistema (se actualiza con iFacturaRepository.actualizarTotal al agregar detalles), nunca debe venir del cliente
-    @Mapping(target = "id_Factura", ignore = true)
+    // Dto -> Entity, ignoramos idFactura porque es autoincremental, y usuarioEnt para idUsuario ya que lo manejamos desde el service
+    // y totalFactura porque es un valor calculado por el sistema (se actualiza con iFacturaRepository.sumarAlTotal al agregar detalles), nunca debe venir del cliente
+    @Mapping(target = "idFactura", ignore = true)
     @Mapping(target = "usuarioEnt", ignore = true)
     @Mapping(target = "totalFactura", ignore = true)
     @Mapping(target = "listaDetallesFacturas", ignore = true)
     FacturaEntity toEntity(FacturaDTO facturaDto);
 
     @Named("facturaSinDetallesNiUsuario")
-    @Mapping(target = "id_Usuario", source = "usuarioEnt.id_Usuario")
+    @Mapping(target = "idUsuario", source = "usuarioEnt.idUsuario")
     @Mapping(target = "nombre", ignore = true)
     @Mapping(target = "apellido", ignore = true)
     @Mapping(target = "telefono", ignore = true)
@@ -33,7 +33,7 @@ public interface IFacturaMapper {
 
     // Convierte únicamente los datos básicos de la factura. (sin incluir sus detalles, pero si los datos del usuario, lo usamos en agregarFactura).
     @Named("facturaSinDetalles")
-    @Mapping(target = "id_Usuario", source = "usuarioEnt.id_Usuario")
+    @Mapping(target = "idUsuario", source = "usuarioEnt.idUsuario")
     @Mapping(target = "nombre", source = "usuarioEnt.nombre")
     @Mapping(target = "apellido", source = "usuarioEnt.apellido")
     @Mapping(target = "telefono", source = "usuarioEnt.telefono")
@@ -42,14 +42,14 @@ public interface IFacturaMapper {
 
     // Convierte la factura con toda su información relacionada. (incluyendo sus detalles).
     @Named("facturaConDetalles")
-    @Mapping(target = "id_Usuario", source = "usuarioEnt.id_Usuario")
+    @Mapping(target = "idUsuario", source = "usuarioEnt.idUsuario")
     @Mapping(target = "nombre", ignore = true)
     @Mapping(target = "apellido", ignore = true)
     @Mapping(target = "telefono", ignore = true)
     FacturaDTO toDTOConDetalles(FacturaEntity facturaEnt);
 
     // Ignora los campos que no deben modificarse. Actualiza únicamente los datos editables de la factura.
-    @Mapping(target = "id_Factura", ignore = true)
+    @Mapping(target = "idFactura", ignore = true)
     @Mapping(target = "totalFactura", ignore = true)
     @Mapping(target = "listaDetallesFacturas", ignore = true)
     @Mapping(target = "usuarioEnt", ignore = true)

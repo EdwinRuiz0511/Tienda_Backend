@@ -10,8 +10,8 @@ import java.time.LocalDateTime;
 @Getter
 @Setter
 @JsonPropertyOrder({
-        "id_Carga",
-        "id_Usuario",
+        "idCarga",
+        "idUsuario",
         "nombreUsuario",
         "nombreArchivo",
         "filasOriginales",
@@ -23,7 +23,7 @@ import java.time.LocalDateTime;
 })
 public class CargaCsvDTO {
 
-    private Long id_Carga;
+    private Long idCarga;
     private String nombreArchivo;
     private EstadoCarga estado;
     private Integer filasOriginales;
@@ -31,6 +31,6 @@ public class CargaCsvDTO {
     private String mensajeError;
     private LocalDateTime fechaInicio;
     private LocalDateTime fechaFin;
-    private Long id_Usuario;
+    private Long idUsuario;
     private String nombreUsuario;
 }

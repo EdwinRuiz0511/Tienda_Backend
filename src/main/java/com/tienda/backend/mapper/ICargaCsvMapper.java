@@ -9,6 +9,6 @@ import org.mapstruct.Mapping;
 public interface ICargaCsvMapper {
 
     @Mapping(target = "nombreUsuario", source = "usuarioEnt.nombre")
-    @Mapping(target = "id_Usuario", source = "usuarioEnt.id_Usuario")
+    @Mapping(target = "idUsuario", source = "usuarioEnt.idUsuario")
     CargaCsvDTO toDTO(CargaCsvEntity cargaCsvEnt);
 }

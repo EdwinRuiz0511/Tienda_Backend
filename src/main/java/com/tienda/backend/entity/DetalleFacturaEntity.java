@@ -18,26 +18,27 @@ public class DetalleFacturaEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "Id_DetalleFactura")
-    private Long id_DetalleFac;
+    @Column(name = "idDetalleFactura")
+    private Long idDetalleFac;
 
-    @Column(name = "cant_Productos", nullable = false)
-    private int cantProductos;
+    @Column(name = "cantProductos", nullable = false)
+    private Integer cantProductos;
 
     @Column(name = "total", nullable = false, precision = 15, scale = 2)
     private BigDecimal total;
 
-    @Column(name = "precio_unitario", nullable = false, precision = 15, scale = 2)
+    @Column(name = "precioUnitario", nullable = false, precision = 15, scale = 2)
     private BigDecimal precioUnitario;
 
+    // Relaciones: ------------------------------------------------------------------------------------------------------------------------
+
     @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "id_Factura", nullable = false) //FK
+    @JoinColumn(name = "idFactura", nullable = false) //FK
     private FacturaEntity facturaEnt;
 
     @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "id_Productos", nullable = false) //Fk
+    @JoinColumn(name = "idProductos", nullable = false) //Fk
     private ProductosEntity productosEnt;
-
 
     //Esta es la que lidera porque es de muchos a uno
 }

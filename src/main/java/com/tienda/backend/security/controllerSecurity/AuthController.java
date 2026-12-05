@@ -6,7 +6,6 @@ import com.tienda.backend.security.serviceSecurity.JwtService;
 import com.tienda.backend.service.IUsuarioService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -30,7 +29,7 @@ public class AuthController {
     private JwtService jwtService;
 
     @PostMapping("/login")
-    public ResponseEntity<?> login(@RequestBody LoginRequestDTO loginRequestDTO) {
+    public ResponseEntity<?> login(@Valid @RequestBody LoginRequestDTO loginRequestDTO) {
 
         Authentication authentication = authenticationManager.authenticate(                                             // Si las credenciales son inválidas, lanza BadCredentialsException (la atrapa GlobalExceptionHandler)
                 new UsernamePasswordAuthenticationToken(
@@ -45,7 +44,7 @@ public class AuthController {
     }
 
     @PostMapping("/registrar")
-    public ResponseEntity<?> resgistrarUsuario(@Valid @RequestBody RegisterRequestDTO registerRequestDTO) {
+    public ResponseEntity<?> registrarUsuario(@Valid @RequestBody RegisterRequestDTO registerRequestDTO) {
 
         usuarioService.registrarUsuario(registerRequestDTO);
 
