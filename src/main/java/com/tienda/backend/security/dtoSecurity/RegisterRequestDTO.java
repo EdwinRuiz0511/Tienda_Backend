@@ -16,7 +16,7 @@ public class RegisterRequestDTO {
     private String apellido;
 
     @NotBlank(message = "El sexo es obligatorio")
-    @Pattern(regexp = "^[MFmf]$", message = "El sexo debe ser 'M' para masculino o 'F' para femenino")
+    @Pattern(regexp = "^[MF]$", message = "El sexo debe ser 'M' para masculino o 'F' para femenino")
     private String  sexo;
 
     @NotBlank(message = "El telefono es obligatorio")

@@ -33,7 +33,7 @@ public class UsuarioDTO {
     private String apellido;
 
     @NotBlank(message = "El sexo es obligatorio")
-    @Pattern(regexp = "^[MFmf]$", message = "El sexo debe ser 'M' para masculino o 'F' para femenino")
+    @Pattern(regexp = "^[MF]$", message = "El sexo debe ser 'M' para masculino o 'F' para femenino")
     private String sexo;
 
     @NotBlank(message = "El telefono es obligatorio")
@@ -46,6 +46,9 @@ public class UsuarioDTO {
 
     private String nombreRol;
 
-    @JsonInclude(JsonInclude.Include.NON_NULL)                                                                         // JsonInclude.Include.NON_EMPTY: Solo desaparece si está en null. Y Usamos NON_EMPTY (no NON_NULL) para que desaparezca cuando la lista esté vacía
+    // NON_NULL: la lista se omite del JSON solo cuando es null (no se cargaron facturas).
+    // Si se cargó pero está vacía, sale como "listaDeFacturas": [].
+    // Alternativa: JsonInclude.Include.NON_EMPTY, que también la omite cuando está vacía.
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     private Set<FacturaDTO> listaDeFacturas;
 }
