@@ -10,13 +10,13 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/carga-csv")
+@RequestMapping("/productos/importaciones")
 public class CargaCsvController {
 
     @Autowired
     private ICargaCsvService iCargaCsvService;
 
-    @GetMapping("estado/{idCarga}")
+    @GetMapping("/{idCarga}")
     public ResponseEntity<CargaCsvDTO> consultarEstado(@PathVariable Long idCarga) {
         CargaCsvDTO cargaCsvDto = iCargaCsvService.consultarEstado(idCarga);
         return ResponseEntity.ok(cargaCsvDto);

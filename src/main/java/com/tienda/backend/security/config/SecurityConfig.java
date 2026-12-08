@@ -61,16 +61,14 @@ public class SecurityConfig {
                         // USER y ADMIN
                         .requestMatchers(HttpMethod.GET,
                                 "/facturas/**",
-                                "/usuarios/listarUsuariosConFacturas/**",
-                                "/usuarios/listarUsuariosConFacturasYDetalles/**"
+                                "/usuarios/*/facturas/**"
                         ).hasAnyRole(RolesConstantes.USER, RolesConstantes.ADMIN)
 
                         // SOLO ADMIN
                         .requestMatchers("/usuarios/**",
                                 "/facturas/**",
-                                "/producto/**",
-                                "/detalle-factura/**",
-                                "/carga-csv/**"
+                                "/productos/**",
+                                "/detalles-factura/**"
                         ).hasRole(RolesConstantes.ADMIN)
 
                         // CUALQUIER OTRA PETICIÓN

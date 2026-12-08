@@ -14,27 +14,27 @@ import java.util.List;
 public class FacturaController {
 
     @Autowired
-    IFacturaService iFacturaService;
+    private IFacturaService iFacturaService;
 
-    @PostMapping("/agregarFactura")
+    @PostMapping
     public ResponseEntity<FacturaDTO> agregarFactura(@Valid @RequestBody FacturaDTO facturaDto) {
         FacturaDTO agregarFactura = iFacturaService.agregarFactura(facturaDto);
         return ResponseEntity.ok(agregarFactura);
     }
 
-    @GetMapping("/listarFacturas")
+    @GetMapping
     public ResponseEntity<List<FacturaDTO>> listarFacturas() {
         List<FacturaDTO> facturaDto = iFacturaService.listarFacturasDto();
         return ResponseEntity.ok(facturaDto);
     }
 
-    @PutMapping("/actualizarFactura/{idFactura}")
+    @PutMapping("/{idFactura}")
     public ResponseEntity<FacturaDTO> actualizarFactura (@PathVariable Integer idFactura,@Valid @RequestBody FacturaDTO facturaDto) {
         FacturaDTO facturaActualizada  = iFacturaService.actualizarFactura(idFactura, facturaDto);
         return ResponseEntity.ok(facturaActualizada);
     }
 
-    @DeleteMapping("/eliminar/{idFactura}")
+    @DeleteMapping("/{idFactura}")
     public ResponseEntity<Void> eliminarFactura(@PathVariable Integer idFactura) {
         iFacturaService.eliminarFactura(idFactura);
         return ResponseEntity.noContent().build();

@@ -13,21 +13,21 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
 @RestController
-@RequestMapping("/detalle-factura")
+@RequestMapping("/detalles-factura")
 public class DetalleFacturaController {
 
     @Autowired
-    IDetalleFacturaService iDetalleFacturaService;
+    private IDetalleFacturaService iDetalleFacturaService;
 
     //  Crear detalle de factura
-    @PostMapping("/crear")
-    public ResponseEntity<DetalleFacturaDTO> crearDetalles(@Valid @RequestBody DetalleFacturaDTO detalle) {
+    @PostMapping
+    public ResponseEntity<DetalleFacturaDTO> agregarDetalleFactura(@Valid @RequestBody DetalleFacturaDTO detalle) {
         DetalleFacturaDTO detalleFacturaDto = iDetalleFacturaService.agregarDetalleFactura(detalle);
         return ResponseEntity.ok(detalleFacturaDto);
     }
 
-    @PostMapping("/crear-lista")
-    public ResponseEntity<List<DetalleFacturaDTO>> crearListaDetalles(@Valid @RequestBody List<DetalleFacturaDTO> lista) {
+    @PostMapping("/lista")
+    public ResponseEntity<List<DetalleFacturaDTO>> agregarListaDetallesFactura(@Valid @RequestBody List<DetalleFacturaDTO> lista) {
         List<DetalleFacturaDTO> respuesta = iDetalleFacturaService.agregarListaDetallesFactura(lista);
         return ResponseEntity.ok(respuesta);
     }

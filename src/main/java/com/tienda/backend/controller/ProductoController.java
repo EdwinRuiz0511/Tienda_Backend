@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/producto")
+@RequestMapping("/productos")
 public class ProductoController {
 
     @Autowired
@@ -20,31 +20,31 @@ public class ProductoController {
 
     //--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-    @PostMapping("/upload")
+    @PostMapping("/importaciones")
     public ResponseEntity<Map<String, Object>> subirCsv(@RequestParam("archivoCsv") MultipartFile file) {
         Long idCarga = iProductoService.iniciarCargaCsv(file);
         return ResponseEntity.ok(Map.of("idSeguimiento", idCarga, "mensaje", "Carga iniciada, consultá el estado con el idSeguimiento"));
     }
 
-    @PostMapping("/agregarProducto")
+    @PostMapping
     public ResponseEntity<ProductosDTO> agregarProducto(@Valid @RequestBody ProductosDTO producto) {
         ProductosDTO productoDto = iProductoService.agregarProducto(producto);
         return ResponseEntity.ok(productoDto);
     }
 
-    @GetMapping("/listarProductos")
+    @GetMapping
     public ResponseEntity<List<ProductosDTO>> listarProductos() {
         List<ProductosDTO> listarProductos = iProductoService.listarProductos();
         return ResponseEntity.ok(listarProductos);
     }
 
-    @PutMapping("/actualizarProducto/{idProducto}")
+    @PutMapping("/{idProducto}")
     public ResponseEntity<ProductosDTO> actualizarProducto(@PathVariable Long idProducto, @Valid @RequestBody ProductosDTO productosDto) {
         ProductosDTO productoActualizado = iProductoService.actualizarProducto(idProducto, productosDto);
         return ResponseEntity.ok(productoActualizado);
     }
 
-    @DeleteMapping("/eliminarProducto/{idProducto}")
+    @DeleteMapping("/{idProducto}")
     public ResponseEntity<Void> eliminarProducto (@PathVariable Long idProducto) {
         iProductoService.eliminarProducto(idProducto);
        return ResponseEntity.noContent().build();
