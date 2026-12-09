@@ -3,7 +3,7 @@ package com.tienda.backend.controller;
 import com.tienda.backend.dto.ProductosDTO;
 import com.tienda.backend.service.IProductoService;
 import jakarta.validation.Valid;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -13,10 +13,10 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/productos")
+@RequiredArgsConstructor
 public class ProductoController {
 
-    @Autowired
-    private IProductoService iProductoService;
+    private final IProductoService iProductoService;
 
     //--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 

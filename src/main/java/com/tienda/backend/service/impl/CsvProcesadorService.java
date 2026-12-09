@@ -5,8 +5,8 @@ import com.opencsv.CSVReaderBuilder;
 import com.tienda.backend.entity.ProductosEntity;
 import com.tienda.backend.repository.IProductosRepository;
 import com.tienda.backend.service.ICargaCsvService;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
@@ -47,13 +47,11 @@ import java.util.stream.Collectors;
 
 @Service
 @Slf4j
+@RequiredArgsConstructor
 public class CsvProcesadorService {
 
-    @Autowired
-    private IProductosRepository iProductosRepository;
-
-    @Autowired
-    private ICargaCsvService iCargaCsvService;
+    private final IProductosRepository iProductosRepository;
+    private final ICargaCsvService iCargaCsvService;
 
     //--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 

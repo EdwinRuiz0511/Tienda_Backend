@@ -2,7 +2,7 @@ package com.tienda.backend.controller;
 
 import com.tienda.backend.dto.CargaCsvDTO;
 import com.tienda.backend.service.ICargaCsvService;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -11,10 +11,12 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/productos/importaciones")
+@RequiredArgsConstructor
 public class CargaCsvController {
 
-    @Autowired
-    private ICargaCsvService iCargaCsvService;
+    private final ICargaCsvService iCargaCsvService;
+
+    //--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
     @GetMapping("/{idCarga}")
     public ResponseEntity<CargaCsvDTO> consultarEstado(@PathVariable Long idCarga) {

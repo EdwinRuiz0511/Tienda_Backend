@@ -9,26 +9,20 @@ import com.tienda.backend.repository.IFacturaRepository;
 import com.tienda.backend.repository.IUsuarioRepository;
 import com.tienda.backend.security.serviceSecurity.SecurityUtils;
 import com.tienda.backend.service.IFacturaService;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class FacturaServiceImpl implements IFacturaService {
 
-    @Autowired
-    private IFacturaRepository iFacturaRepository;
-
-    @Autowired
-    private IUsuarioRepository iUsuarioRepository;
-
-    @Autowired
-    private SecurityUtils securityUtils;
-
-    @Autowired
-    private IFacturaMapper iFacturaMapper;
+    private final IFacturaRepository iFacturaRepository;
+    private final IUsuarioRepository iUsuarioRepository;
+    private final SecurityUtils securityUtils;
+    private final IFacturaMapper iFacturaMapper;
 
     //----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 

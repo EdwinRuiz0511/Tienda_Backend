@@ -12,7 +12,7 @@ import com.tienda.backend.security.dtoSecurity.RegisterRequestDTO;
 import com.tienda.backend.security.serviceSecurity.SecurityUtils;
 import com.tienda.backend.service.IUsuarioService;
 import com.tienda.backend.utils.RolesConstantes;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -21,22 +21,14 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class UsuarioServiceImpl implements IUsuarioService {
 
-    @Autowired
-    private IUsuarioRepository iUsuarioRepository;
-
-    @Autowired
-    private IRolRepository iRolRepository;
-
-    @Autowired
-    private PasswordEncoder passwordEncoder;
-
-    @Autowired
-    private IUsuarioMapper iUsuarioMapper;
-
-    @Autowired
-    private SecurityUtils securityUtils;
+    private final IUsuarioRepository iUsuarioRepository;
+    private final IRolRepository iRolRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final IUsuarioMapper iUsuarioMapper;
+    private final SecurityUtils securityUtils;
 
     //--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 

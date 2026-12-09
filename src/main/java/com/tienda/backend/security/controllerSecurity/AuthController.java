@@ -5,7 +5,7 @@ import com.tienda.backend.security.dtoSecurity.RegisterRequestDTO;
 import com.tienda.backend.security.serviceSecurity.JwtService;
 import com.tienda.backend.service.IUsuarioService;
 import jakarta.validation.Valid;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -17,16 +17,14 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/auth")
+@RequiredArgsConstructor
 public class AuthController {
 
-    @Autowired
-    private AuthenticationManager authenticationManager;
+    private final AuthenticationManager authenticationManager;
+    private final IUsuarioService usuarioService;
+    private final JwtService jwtService;
 
-    @Autowired
-    private IUsuarioService usuarioService;
-
-    @Autowired
-    private JwtService jwtService;
+    //--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
     @PostMapping("/login")
     public ResponseEntity<?> login(@Valid @RequestBody LoginRequestDTO loginRequestDTO) {

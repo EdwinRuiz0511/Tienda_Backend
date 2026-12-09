@@ -3,7 +3,7 @@ package com.tienda.backend.controller;
 import com.tienda.backend.dto.DetalleFacturaDTO;
 import com.tienda.backend.service.IDetalleFacturaService;
 import jakarta.validation.Valid;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -14,10 +14,12 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/detalles-factura")
+@RequiredArgsConstructor
 public class DetalleFacturaController {
 
-    @Autowired
-    private IDetalleFacturaService iDetalleFacturaService;
+    private final IDetalleFacturaService iDetalleFacturaService;
+
+    //--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
     //  Crear detalle de factura
     @PostMapping

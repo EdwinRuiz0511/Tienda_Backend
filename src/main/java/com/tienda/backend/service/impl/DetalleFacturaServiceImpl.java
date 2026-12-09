@@ -11,9 +11,9 @@ import com.tienda.backend.repository.IDetalleFacturaRepository;
 import com.tienda.backend.repository.IFacturaRepository;
 import com.tienda.backend.repository.IProductosRepository;
 import com.tienda.backend.service.IDetalleFacturaService;
-import jakarta.transaction.Transactional;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -22,19 +22,13 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 @Service
+@RequiredArgsConstructor
 public class DetalleFacturaServiceImpl implements IDetalleFacturaService {
 
-    @Autowired
-    private IDetalleFacturaRepository iDetalleFacturaRepository;
-
-    @Autowired
-    private IFacturaRepository iFacturaRepository;
-
-    @Autowired
-    private IProductosRepository iProductosRepository;
-
-    @Autowired
-    private IDetalleFacturaMapper iDetalleFacturaMapper;
+    private final IDetalleFacturaRepository iDetalleFacturaRepository;
+    private final IFacturaRepository iFacturaRepository;
+    private final IProductosRepository iProductosRepository;
+    private final IDetalleFacturaMapper iDetalleFacturaMapper;
 
     //---------------------------------------------------------------------------------------------------------------------------------------------------------
 

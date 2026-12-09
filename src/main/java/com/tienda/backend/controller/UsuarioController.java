@@ -3,7 +3,7 @@ package com.tienda.backend.controller;
 import com.tienda.backend.dto.UsuarioDTO;
 import com.tienda.backend.service.IUsuarioService;
 import jakarta.validation.Valid;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -12,10 +12,12 @@ import java.util.List;
 
 @RestController
 @RequestMapping ("/usuarios")
+@RequiredArgsConstructor
 public class UsuarioController {
 
-    @Autowired
-    private IUsuarioService iUsuarioService;
+    private final IUsuarioService iUsuarioService;
+
+    //--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 //    @PostMapping ("/agregarUsuario")
 //    public ResponseEntity<UsuarioDTO> guardarUsuario(@RequestBody UsuarioDTO usuarioDto){

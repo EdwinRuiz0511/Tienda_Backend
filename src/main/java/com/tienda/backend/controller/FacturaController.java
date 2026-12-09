@@ -3,7 +3,7 @@ package com.tienda.backend.controller;
 import com.tienda.backend.dto.FacturaDTO;
 import com.tienda.backend.service.IFacturaService;
 import jakarta.validation.Valid;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -11,10 +11,12 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/facturas")
+@RequiredArgsConstructor
 public class FacturaController {
 
-    @Autowired
-    private IFacturaService iFacturaService;
+    private final IFacturaService iFacturaService;
+
+    //--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
     @PostMapping
     public ResponseEntity<FacturaDTO> agregarFactura(@Valid @RequestBody FacturaDTO facturaDto) {

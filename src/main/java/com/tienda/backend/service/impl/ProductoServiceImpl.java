@@ -13,8 +13,8 @@ import com.tienda.backend.repository.IProductosRepository;
 import com.tienda.backend.repository.IUsuarioRepository;
 import com.tienda.backend.service.ICargaCsvService;
 import com.tienda.backend.service.IProductoService;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -26,25 +26,15 @@ import java.util.Optional;
 
 @Slf4j
 @Service
+@RequiredArgsConstructor
 public class ProductoServiceImpl implements IProductoService {
 
-    @Autowired
-    private IProductosRepository iProductosRepository;
-
-    @Autowired
-    private IUsuarioRepository iUsuarioRepository;
-
-    @Autowired
-    private ICargaCsvService iCargaCsvService;
-
-    @Autowired
-    private CsvProcesadorService csvProcesadorService;
-
-    @Autowired
-    private IDetalleFacturaRepository iDetalleFacturaRepository;
-
-    @Autowired
-    private IProductoMapper productoMapper;
+    private final IProductosRepository iProductosRepository;
+    private final IUsuarioRepository iUsuarioRepository;
+    private final ICargaCsvService iCargaCsvService;
+    private final CsvProcesadorService csvProcesadorService;
+    private final IDetalleFacturaRepository iDetalleFacturaRepository;
+    private final IProductoMapper productoMapper;
 
     //--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 

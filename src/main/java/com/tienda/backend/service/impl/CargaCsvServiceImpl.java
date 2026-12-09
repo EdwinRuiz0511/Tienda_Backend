@@ -8,20 +8,18 @@ import com.tienda.backend.exception.RecursoNoEncontradoException;
 import com.tienda.backend.mapper.ICargaCsvMapper;
 import com.tienda.backend.repository.ICargaCsvRepository;
 import com.tienda.backend.service.ICargaCsvService;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 
 @Service
+@RequiredArgsConstructor
 public class CargaCsvServiceImpl implements ICargaCsvService {
 
-    @Autowired
-    private ICargaCsvRepository iCargaCsvRepository;
-
-    @Autowired
-    private ICargaCsvMapper iCargaCsvMapper;
+    private final ICargaCsvRepository iCargaCsvRepository;
+    private final ICargaCsvMapper iCargaCsvMapper;
 
     //--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
