@@ -31,7 +31,7 @@ public class FacturaController {
     }
 
     @PutMapping("/{idFactura}")
-    public ResponseEntity<FacturaDTO> actualizarFactura (@PathVariable Integer idFactura,@Valid @RequestBody FacturaDTO facturaDto) {
+    public ResponseEntity<FacturaDTO> actualizarFactura (@PathVariable Integer idFactura, @Valid @RequestBody FacturaDTO facturaDto) {
         FacturaDTO facturaActualizada  = iFacturaService.actualizarFactura(idFactura, facturaDto);
         return ResponseEntity.ok(facturaActualizada);
     }

@@ -29,7 +29,7 @@ public class FacturaEntity {
 
     // Relaciones: ---------------------------------------------------------------------------------------------------------------------
 
-    @ManyToOne(fetch = FetchType.EAGER)
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idUsuario", nullable = false) //FK
     private UsuarioEntity usuarioEnt;
 

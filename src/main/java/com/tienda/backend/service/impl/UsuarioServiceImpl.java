@@ -33,6 +33,7 @@ public class UsuarioServiceImpl implements IUsuarioService {
     //--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
     @Override
+    @Transactional
     public void registrarUsuario(RegisterRequestDTO registerRequestDTO) {
         // 1. Validar si el username ya existe
         if (iUsuarioRepository.findByUsername(registerRequestDTO.getUsername()).isPresent()) {

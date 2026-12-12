@@ -32,11 +32,11 @@ public class DetalleFacturaEntity {
 
     // Relaciones: ------------------------------------------------------------------------------------------------------------------------
 
-    @ManyToOne(fetch = FetchType.EAGER)
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idFactura", nullable = false) //FK
     private FacturaEntity facturaEnt;
 
-    @ManyToOne(fetch = FetchType.EAGER)
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idProductos", nullable = false) //Fk
     private ProductosEntity productosEnt;
 

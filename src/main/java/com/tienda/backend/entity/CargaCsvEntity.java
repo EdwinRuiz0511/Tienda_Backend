@@ -44,7 +44,7 @@ public class CargaCsvEntity {
     private LocalDateTime fechaFin;
 
     // Relacion con la entidad de Usuario
-    @ManyToOne(fetch = FetchType.EAGER)
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idUsuario") //FK
     private UsuarioEntity usuarioEnt;
 

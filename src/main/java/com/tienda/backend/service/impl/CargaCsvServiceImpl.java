@@ -65,7 +65,7 @@ public class CargaCsvServiceImpl implements ICargaCsvService {
 
     @Override
     public CargaCsvDTO consultarEstado(Long idCarga) {
-        CargaCsvEntity cargaCsvEnt = iCargaCsvRepository.findById(idCarga)
+        CargaCsvEntity cargaCsvEnt = iCargaCsvRepository.findByIdConUsuario(idCarga)
                 .orElseThrow(() -> new RecursoNoEncontradoException("Carga con ID --> "+idCarga+" No encontrada"));
 
         return iCargaCsvMapper.toDTO(cargaCsvEnt);

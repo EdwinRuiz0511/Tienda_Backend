@@ -50,7 +50,7 @@ public class UsuarioEntity {
     Set<FacturaEntity> listaDeFacturas = new HashSet<>();
 
     //Relacion con la tabla RolEntity
-    @ManyToOne(fetch = FetchType.EAGER)
+    @ManyToOne(fetch = FetchType.EAGER)                                                                                 // EAGER a proposito: el rol se usa en cada peticion (autenticacion) y en todo mapeo de usuarios.Ademas, es un solo objeto de una tabla chica, asi que traerlo siempre cuesta casi nada.
     @JoinColumn(name = "idRol", nullable = false) //FK
     private RolEntity rolEnt;
 }
