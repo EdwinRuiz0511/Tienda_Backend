@@ -84,7 +84,6 @@ public class CsvProcesadorService {
             // guardando cuántas filas traía el archivo original y cuántos productos se guardaron de verdad
             iCargaCsvService.marcarComoExitosa(idCarga, filas.size(), productosSinDuplicados.size());
 
-
             // Registra la cantidad de productos guardados
             log.info("Respuesta: CSV procesado correctamente: {} productos originales", filas.size());
             log.info("Respuesta: CSV procesado correctamente: {} productos guardados", productosSinDuplicados.size());

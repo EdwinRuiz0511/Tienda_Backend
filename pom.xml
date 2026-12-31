@@ -136,6 +136,7 @@
 
 	<build>
 		<plugins>
+
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-compiler-plugin</artifactId>
@@ -158,6 +159,7 @@
 					</annotationProcessorPaths>
 				</configuration>
 			</plugin>
+
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
@@ -170,6 +172,35 @@
 					</excludes>
 				</configuration>
 			</plugin>
+
+			<!-- Plugins para que Mockito reciba su agente Java desde el arranque de la JVM
+     		y no tenga que auto-adjuntarse (self-attach) en tiempo de ejecución.
+     		- maven-dependency-plugin (goal properties): localiza el .jar de Mockito en .m2
+      		y guarda su ruta en la variable ${org.mockito:mockito-core:jar}.
+    	 	- maven-surefire-plugin: pasa esa ruta a la JVM con -javaagent al correr las pruebas.
+     		Nota: IntelliJ marca la variable en rojo porque la resuelve estáticamente,
+     		pero Maven sí la resuelve al ejecutar (no es un error real). -->
+
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-dependency-plugin</artifactId>
+				<executions>
+					<execution>
+						<goals>
+							<goal>properties</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-surefire-plugin</artifactId>
+				<configuration>
+					<argLine>-javaagent:${org.mockito:mockito-core:jar}</argLine>
+				</configuration>
+			</plugin>
+
 		</plugins>
 	</build>
 

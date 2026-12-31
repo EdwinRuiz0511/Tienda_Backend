@@ -11,11 +11,11 @@ import com.tienda.backend.mapper.IProductoMapper;
 import com.tienda.backend.repository.IDetalleFacturaRepository;
 import com.tienda.backend.repository.IProductosRepository;
 import com.tienda.backend.repository.IUsuarioRepository;
+import com.tienda.backend.security.serviceSecurity.SecurityUtils;
 import com.tienda.backend.service.ICargaCsvService;
 import com.tienda.backend.service.IProductoService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
@@ -35,6 +35,7 @@ public class ProductoServiceImpl implements IProductoService {
     private final CsvProcesadorService csvProcesadorService;
     private final IDetalleFacturaRepository iDetalleFacturaRepository;
     private final IProductoMapper productoMapper;
+    private final SecurityUtils securityUtils;
 
     //--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -42,7 +43,7 @@ public class ProductoServiceImpl implements IProductoService {
     public Long iniciarCargaCsv(MultipartFile file) {
 
         // 1. Averiguar quien esta haciendo la peticion
-        String username = SecurityContextHolder.getContext().getAuthentication().getName();
+        String username = securityUtils.obtenerUsernameAutenticado();
         UsuarioEntity usuarioEnt = iUsuarioRepository.findByUsername(username)
                 .orElseThrow(() -> new RecursoNoEncontradoException("El usuario --> °" + username + "° No fue encontrado"));
 
