@@ -1,4 +1,4 @@
-# Tienda Backend 🛒
+# Tienda Backend 
 
 Backend REST para la gestión de una tienda (productos, usuarios, facturas y carga masiva de productos desde CSV), desarrollado con **Spring Boot 4** y **Java 21/24**.
 
@@ -21,7 +21,7 @@ Backend REST para la gestión de una tienda (productos, usuarios, facturas y car
 
 ---
 
-## 📁 Estructura del proyecto
+##  Estructura del proyecto
 
 ```text
 src/
@@ -49,7 +49,7 @@ src/
 
 ---
 
-## ⚙️ Configuración y ejecución
+##  Configuración y ejecución
 
 ### 1. Requisitos previos
 - Java 21 o superior
@@ -84,7 +84,7 @@ La API estará disponible en: `http://localhost:8080`
 
 ---
 
-## 🔐 Seguridad y roles
+##  Seguridad y roles
 
 El proyecto usa **JWT** con dos roles:
 
@@ -106,7 +106,7 @@ El proyecto usa **JWT** con dos roles:
 
 ---
 
-## 📦 Principales endpoints
+##  Principales endpoints
 
 ### Autenticación
 - `POST /auth/login` — Iniciar sesión y obtener JWT
@@ -139,7 +139,7 @@ El proyecto usa **JWT** con dos roles:
 
 ---
 
-## 🧪 Pruebas
+## Pruebas
 
 El proyecto incluye pruebas unitarias e integración:
 
@@ -163,13 +163,18 @@ El proyecto incluye pruebas unitarias e integración:
 
 ---
 
-## 📄 Licencia
+##  Licencia
 
 Este proyecto es de uso educativo y personal. Puedes adaptarlo según tus necesidades.
 
 ---
 
-## 👨‍💻 Autor
+##  Autor
 
-**Edwin Ruiz**
+**Edwin A. Ruiz Ocampo**
+
+ `Ingeniero de Sistemas | En proceso 7mo semestre`
+ 
+ `Universidad de Antioquia`
 - GitHub: [@EdwinRuiz0511](https://github.com/EdwinRuiz0511)
+- Email: eruiz1545@gmail.com
